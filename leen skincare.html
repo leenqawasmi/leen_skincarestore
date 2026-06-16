@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>SkinCare Store</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: linear-gradient(135deg,#f7c8ff,#c9b6ff);
+        }
+
+        /* LOGIN */
+        .login {
+            height: 100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .box {
+            background:white;
+            padding:20px;
+            border-radius:15px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        input {
+            display:block;
+            margin:10px;
+            padding:10px;
+            width:200px;
+        }
+
+        button {
+            background:purple;
+            color:white;
+            padding:10px;
+            border:none;
+            cursor:pointer;
+            margin:5px;
+        }
+
+        /* STORE */
+        .header {
+            padding:20px;
+            font-size:20px;
+        }
+
+        .grid {
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+            gap:10px;
+            padding:20px;
+        }
+
+        .product {
+            background:white;
+            padding:10px;
+            border-radius:10px;
+            box-shadow:0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .cart {
+            background:white;
+            margin:20px;
+            padding:15px;
+            border-radius:10px;
+        }
+
+        img{
+            width:100%;
+            height:130px;
+            object-fit:cover;
+            border-radius:10px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage" class="login">
+    <div class="box">
+        <h2>💜 SkinCare Store</h2>
+        <input id="name" placeholder="Name">
+        <input id="age" placeholder="Age">
+        <input id="family" placeholder="Family">
+        <button onclick="login()">Enter</button>
+    </div>
+</div>
+
+<!-- STORE -->
+<div id="storePage" style="display:none">
+
+    <div class="header">
+        Welcome 💜 <span id="user"></span>
+    </div>
+
+    <div class="grid" id="products"></div>
+
+    <div class="cart">
+        <h3>🛒 Cart</h3>
+        <ul id="cart"></ul>
+        <h3 id="total"></h3>
+    </div>
+
+</div>
+
+<script>
+
+    let cart = [];
+    let favs = [];
+
+    let products = [
+        {name:"Cleanser Rose",category:"cleanser",price:25,img:"https://images.unsplash.com/photo-1612810436541-336d5f0f5b5b"},
+        {name:"Foam Cleanser",category:"cleanser",price:28,img:"https://images.unsplash.com/photo-1620916566398-39f1143ab7be"},
+
+        {name:"Hydra Moisturizer",category:"moisturizer",price:30,img:"https://images.unsplash.com/photo-1611930022073-84f3a2a4d0b6"},
+        {name:"Glow Cream",category:"moisturizer",price:35,img:"https://images.unsplash.com/photo-1616683693504-3ea7e9c6b3f3"},
+
+        {name:"Sun Screen SPF50",category:"sunscreen",price:40,img:"https://images.unsplash.com/photo-1600180758890-6b94519a8ba5"},
+
+        {name:"Vitamin C Serum",category:"vitamins",price:32,img:"https://images.unsplash.com/photo-1620916566398-39f1143ab7be"},
+
+        {name:"Hydrating Mask",category:"masks",price:29,img:"https://images.unsplash.com/photo-1596462502278-27bfdc403348"}
+    ];
+
+    function login(){
+        let name=document.getElementById("name").value;
+
+        if(name===""){
+            alert("Enter name");
+            return;
+        }
+
+        localStorage.setItem("name",name);
+
+        document.getElementById("loginPage").style.display="none";
+        document.getElementById("storePage").style.display="block";
+
+        document.getElementById("user").innerText=name;
+
+        showProducts();
+    }
+
+    function showProducts(){
+        let container=document.getElementById("products");
+
+        products.forEach(p=>{
+            let div=document.createElement("div");
+            div.className="product";
+
+            div.innerHTML=`
+                <img src="${p.img}">
+                <h4>${p.name}</h4>
+                <p>${p.category}</p>
+                <p>$${p.price}</p>
+
+                <button onclick='addCart(${JSON.stringify(p)})'>Add 🛒</button>
+                <button onclick='addFav("${p.name}")'>❤</button>
+            `;
+
+            container.appendChild(div);
+        });
+    }
+
+    function addCart(p){
+        cart.push(p);
+        updateCart();
+    }
+
+    function updateCart(){
+        let list=document.getElementById("cart");
+        list.innerHTML="";
+
+        let total=0;
+
+        cart.forEach(p=>{
+            total+=p.price;
+
+            let li=document.createElement("li");
+            li.innerText=p.name+" - $"+p.price;
+            list.appendChild(li);
+        });
+
+        document.getElementById("total").innerText="Total: $"+total;
+    }
+
+    function addFav(name){
+        favs.push(name);
+        alert(name + " added to favorites ❤️");
+    }
+
+</script>
+
+</body>
+</html>
